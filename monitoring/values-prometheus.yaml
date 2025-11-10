@@ -1,0 +1,6 @@
+# Keep defaults minimal for local
+prometheus:
+service:
+type: LoadBalancer
+alertmanager:
+enabled: false

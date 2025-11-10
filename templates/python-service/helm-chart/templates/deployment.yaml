@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+name: {{ include "chart.name" . }}
+labels:
+app: {{ include "chart.name" . }}
+spec:
+replicas: 1
+selector:
+matchLabels:
+app: {{ include "chart.name" . }}
+template:
+metadata:
+labels:
+app: {{ include "chart.name" . }}
+spec:
+containers:
+- name: app
+image: "{{ .Values.image.repository }}:{{ .Values.image.t
